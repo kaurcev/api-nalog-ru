@@ -1,0 +1,16 @@
+{
+  "name": "api-nalog-ru",
+  "version": "1.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "start:frontend": "npm --workspace=frontend run start",
+    "start:backend": "npm --workspace=backend run start",
+    "build:frontend": "npm --workspace=frontend run build"
+  },
+  "author": "Alexsandr Kaurcev",
+  "license": "MIT"
+}

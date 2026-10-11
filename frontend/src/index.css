@@ -1,3 +1,9 @@
+:root {
+  --primary-color: #02135e;
+  --bg-color: #f2f4f8;
+  --card-bg: #ffffff;
+}
+
 @font-face {
     font-family: 'Golos';
     src: url('./fonts/Golos-Text_Regular.woff2') format('woff2')
@@ -19,13 +25,13 @@
     -ms-overflow-style: none;
     /* IE 10+ */
     scrollbar-width: none;
-    user-select: none;
+    user-select: text;
     /* Запретить выделение текста */
-    -webkit-user-select: none;
+    -webkit-user-select: text;
     /* Для Safari */
-    -moz-user-select: none;
+    -moz-user-select: text;
     /* Для Firefox */
-    -ms-user-select: none;
+    -ms-user-select: text;
     /* Для Internet Explorer и Edge */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     outline: none;
@@ -40,7 +46,7 @@
 
 html,
 body {
-    background-color: #f2f4f8;
+    background-color: var(--bg-color);
     margin: 0px;
 }
 
@@ -55,7 +61,7 @@ main {
 }
 
 header {
-    background-color: #02135e;
+    background-color: var(--primary-color);
     position: sticky;
     top: 0px;
     left: 0px;
@@ -103,13 +109,13 @@ input,
 select {
     padding: 8px 12px;
     border-radius: 6px;
-    background-color: #f2f4f8;
-    border: 1px solid #f2f4f8;
+    background-color: var(--bg-color);
+    border: 1px solid var(--bg-color);
 }
 
 button {
-    background-color: #02135e;
-    border: 1px solid #02135e;
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
     color: #fff;
     padding: 8px 12px;
     border-radius: 6px;
@@ -217,4 +223,11 @@ table th {
 table td {
     border: 1px solid #dddddd;
     padding: 5px;
+}
+.error-message {
+  margin-top: 10px;
+  padding: 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 6px;
 }

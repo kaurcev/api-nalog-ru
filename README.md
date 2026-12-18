@@ -6,6 +6,9 @@
 - frontend/ — клиентская часть на React
 - backend/ — серверное API на Express (Node.js 18+) с in-memory кэшированием запросов
 
+![img](./docs/screen_2.png)
+![img](./docs/screen_3.png)
+
 ## Быстрый старт
 
 ### Локальный запуск

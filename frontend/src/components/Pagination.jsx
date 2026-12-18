@@ -2,22 +2,28 @@ import React from 'react';
 
 const Pagination = ({ currentPage, totalPages, onPrevPage, onNextPage }) => {
   return (
-    <div>
-      <button
-        onClick={onPrevPage}
-        disabled={currentPage === 1}
-      >
-        Назад
-      </button>
-      <span>
+    <div className="pagination">
+      <span className="pagination-info">
         Страница {currentPage} из {totalPages}
       </span>
-      <button
-        onClick={onNextPage}
-        disabled={currentPage === totalPages}
-      >
-        Вперед
-      </button>
+      <div className="pagination-controls">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={onPrevPage}
+          disabled={currentPage === 1}
+        >
+          Назад
+        </button>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={onNextPage}
+          disabled={currentPage === totalPages}
+        >
+          Вперед
+        </button>
+      </div>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 {
-  "name": "backend",
-  "version": "1.1.0",
-  "description": "API сервис для получения сведений из ЕГРЮЛ и ЕГРИП ФНС",
+  "name": "fns-api-backend",
+  "version": "2.0.0",
+  "description": "Микросервис получения сведений из ЕГРЮЛ и ЕГРИП ФНС",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
@@ -10,6 +10,9 @@
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
-    "express": "^4.19.2"
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "redis": "^4.7.0"
   }
 }

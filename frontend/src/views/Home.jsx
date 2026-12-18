@@ -14,13 +14,15 @@ export default function HomeView() {
   const [selectedRegion, setSelectedRegion] = useState('');
   const [regions, setRegions] = useState([]);
   const [results, setResults] = useState([]);
+  const [totalCount, setTotalCount] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setTitle('Поиск информации о компаниях');
+    setTitle('Поиск сведений ЕГРЮЛ/ЕГРИП');
     fetchRegions()
       .then(setRegions)
       .catch((err) => console.error('Ошибка загрузки регионов:', err));
@@ -28,21 +30,27 @@ export default function HomeView() {
 
   const handleSearch = async (searchTerm, page = 1, region = selectedRegion) => {
     if (!searchTerm.trim()) {
-      setError('Введите название компании или ИНН');
+      setError('Укажите наименование организации, ФИО ИП, ИНН или ОГРН');
       return;
     }
 
     setLoading(true);
     setError('');
+    setHasSearched(true);
 
     try {
       const data = await searchCompanies({ companyName: searchTerm, region, page });
-      setResults(data.data || []);
+      const rows = data.data || [];
+      const total = data.total || rows.length;
+
+      setResults(rows);
+      setTotalCount(total);
       setCurrentPage(page);
-      setTotalPages(Math.max(1, Math.ceil((data.total || 0) / 20)));
+      setTotalPages(Math.max(1, Math.ceil(total / 20)));
     } catch (err) {
       setError(err.message);
       setResults([]);
+      setTotalCount(0);
     } finally {
       setLoading(false);
     }
@@ -52,7 +60,13 @@ export default function HomeView() {
     <>
       <Header />
       <main>
-        <h1 className="nomarg">Поиск информации о компаниях</h1>
+        <div className="page-header">
+          <h1>Поиск сведений в реестре ФНС</h1>
+          {hasSearched && !loading && !error && (
+            <span className="meta-count">Найдено записей: {totalCount}</span>
+          )}
+        </div>
+
         <SearchForm
           onSubmit={handleSearch}
           companyName={companyName}
@@ -63,11 +77,15 @@ export default function HomeView() {
           onRegionChange={setSelectedRegion}
         />
 
-        {error && <div className="error-message">{error}</div>}
+        {error && <div className="error-banner">{error}</div>}
 
-        <ResultsList results={results} loading={loading} />
+        <ResultsList
+          results={results}
+          loading={loading}
+          hasSearched={hasSearched}
+        />
 
-        {results.length > 0 && totalPages > 1 && (
+        {!loading && results.length > 0 && totalPages > 1 && (
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}

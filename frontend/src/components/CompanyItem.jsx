@@ -15,44 +15,76 @@ const CompanyItem = ({ company }) => {
     setTimeout(() => setCopiedField(null), 1500);
   };
 
+  const entityType = company.k === 'ul' ? 'Юридическое лицо' : 'Индивидуальный предприниматель';
+
   return (
-    <div className="company">
-      <h3>{company.n || company.c || 'Название не указано'}</h3>
-      <div className="details">
-        <div className="detail-row">
-          <span className="label">Краткое название:</span>
-          <span className="value">{company.c || 'Не указано'}</span>
+    <article className="company-card">
+      <div className="company-card-head">
+        <h3>{company.n || company.c || 'Наименование не указано'}</h3>
+        <span className="badge">{entityType}</span>
+      </div>
+
+      <div className="company-grid">
+        <div className="detail-item">
+          <span className="label">Краткое наименование</span>
+          <span className="value">{company.c || '—'}</span>
         </div>
-        <div className="detail-row" onClick={() => handleCopy(company.i, 'inn')} style={{ cursor: 'pointer' }}>
-          <span className="label">ИНН {copiedField === 'inn' ? '(Скопировано)' : ''}:</span>
-          <span className="value">{company.i || 'Не указан'}</span>
+
+        <div
+          className={`detail-item ${company.i ? 'copyable' : ''}`}
+          onClick={() => handleCopy(company.i, 'inn')}
+          title="Нажмите, чтобы скопировать ИНН"
+        >
+          <span className="label">
+            ИНН {copiedField === 'inn' && <span className="copy-tag">Скопировано</span>}
+          </span>
+          <span className="value">{company.i || '—'}</span>
         </div>
-        <div className="detail-row" onClick={() => handleCopy(company.o, 'ogrn')} style={{ cursor: 'pointer' }}>
-          <span className="label">ОГРН {copiedField === 'ogrn' ? '(Скопировано)' : ''}:</span>
-          <span className="value">{company.o || 'Не указан'}</span>
+
+        <div
+          className={`detail-item ${company.o ? 'copyable' : ''}`}
+          onClick={() => handleCopy(company.o, 'ogrn')}
+          title="Нажмите, чтобы скопировать ОГРН"
+        >
+          <span className="label">
+            {company.k === 'ul' ? 'ОГРН' : 'ОГРНИП'}{' '}
+            {copiedField === 'ogrn' && <span className="copy-tag">Скопировано</span>}
+          </span>
+          <span className="value">{company.o || '—'}</span>
         </div>
-        <div className="detail-row">
-          <span className="label">КПП:</span>
-          <span className="value">{company.p || 'Не указан'}</span>
+
+        <div
+          className={`detail-item ${company.p ? 'copyable' : ''}`}
+          onClick={() => handleCopy(company.p, 'kpp')}
+          title="Нажмите, чтобы скопировать КПП"
+        >
+          <span className="label">
+            КПП {copiedField === 'kpp' && <span className="copy-tag">Скопировано</span>}
+          </span>
+          <span className="value">{company.p || '—'}</span>
         </div>
-        <div className="detail-row">
-          <span className="label">Дата регистрации:</span>
-          <span className="value">{company.r || 'Не указана'}</span>
+
+        <div className="detail-item">
+          <span className="label">Дата регистрации</span>
+          <span className="value">{company.r || '—'}</span>
         </div>
-        <div className="detail-row">
-          <span className="label">Руководитель:</span>
+
+        <div className="detail-item">
+          <span className="label">Дата прекращения</span>
+          <span className="value">{company.e || 'Действующее'}</span>
+        </div>
+
+        <div className="detail-item">
+          <span className="label">Руководитель</span>
           <span className="value">{getDirectorName(company.g)}</span>
         </div>
-        <div className="detail-row">
-          <span className="label">Регион:</span>
-          <span className="value">{company.rn || 'Не указан'}</span>
-        </div>
-        <div className="detail-row">
-          <span className="label">Тип:</span>
-          <span className="value">{company.k === 'ul' ? 'Юридическое лицо' : 'Индивидуальный предприниматель'}</span>
+
+        <div className="detail-item">
+          <span className="label">Регион</span>
+          <span className="value">{company.rn || '—'}</span>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

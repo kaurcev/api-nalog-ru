@@ -15,12 +15,12 @@ const SearchForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="search">
+    <form onSubmit={handleSubmit} className="search-bar">
       <input
         type="text"
         value={companyName}
         onChange={(e) => setCompanyName(e.target.value)}
-        placeholder="Введите название компании или ИНН"
+        placeholder="Наименование организации, ФИО ИП, ИНН или ОГРН"
         disabled={loading}
       />
 
@@ -28,16 +28,15 @@ const SearchForm = ({
         value={selectedRegion}
         onChange={(e) => onRegionChange(e.target.value)}
         disabled={loading}
-        className="region-select"
       >
-        {regions.map(region => (
-          <option key={region.code} value={region.code}>
+        {regions.map((region, idx) => (
+          <option key={`${region.code}-${idx}`} value={region.code}>
             {region.name}
           </option>
         ))}
       </select>
 
-      <button type="submit" disabled={loading}>
+      <button type="submit" className="btn" disabled={loading}>
         {loading ? 'Поиск...' : 'Найти'}
       </button>
     </form>
@@ -45,3 +44,4 @@ const SearchForm = ({
 };
 
 export default SearchForm;
+

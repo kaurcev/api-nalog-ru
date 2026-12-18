@@ -1,12 +1,13 @@
 const Footer = () => {
   return (
     <footer>
-      <div>
-        <p>Система поиска сведений из ЕГРЮЛ/ЕГРИП (версия 1.1.6)</p>
-        <p>Локальный шлюз API ФНС</p>
+      <div className="footer-inner">
+        <span>Система поиска сведений из ЕГРЮЛ и ЕГРИП</span>
+        <span>Шлюз API ФНС</span>
       </div>
     </footer>
   );
 };
 
 export default Footer;
+
